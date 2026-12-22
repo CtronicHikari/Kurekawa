@@ -1,0 +1,19 @@
+{
+  "name": "kurekawa",
+  "version": "21.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "build": "node pack.js"
+  },
+  "dependencies": {
+    "three": "0.169.0"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "暮川町。Three.js 河岸暮色、列车与程序化环境声。"
+}

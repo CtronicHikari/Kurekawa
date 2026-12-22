@@ -1,0 +1,23 @@
+{
+  "eco": {
+    "type": "checkbox",
+    "text": "低功耗",
+    "help": "开启可降低画布分辨率，并限制绘制频率。",
+    "value": true
+  },
+  "paused": {
+    "type": "checkbox",
+    "text": "暂停画面",
+    "help": "定格此刻，同时暂停声音。取消勾选后继续。",
+    "value": false
+  },
+  "volume": {
+    "type": "slider",
+    "text": "环境音量",
+    "help": "调高可听到列车和沿岸环境音。0 为静音。",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "value": 0
+  }
+}

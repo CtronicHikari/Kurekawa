@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>暮川町 · 暮色导览</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#262540;color:#fff;font:14px "PingFang SC","Hiragino Sans GB",system-ui,sans-serif;user-select:none;overflow:hidden;--accent:#ffdcad}
+canvas,#cover{position:fixed;inset:0;display:block;touch-action:manipulation}
+#cover{display:grid;place-items:center;text-align:center;letter-spacing:.31em;background:linear-gradient(#20265b,#af6a91 68%,#ffc3a5);z-index:10;transition:opacity .66s;pointer-events:none;font:500 30px "Songti SC",serif}
+#cover small{display:block;font:12px system-ui;letter-spacing:.2em;margin-top:12px}
+.ready #cover{opacity:0}
+#interface{position:fixed;inset:0;pointer-events:none;transition:opacity .42s;background:linear-gradient(#100d2d44,transparent 14%,transparent 81%,#0b0a253b)}
+.clean #interface{opacity:0}
+.quiet #interface{opacity:0;transition:opacity 1.35s ease}
+.quiet nav,.quiet #bar{pointer-events:none}
+.quiet canvas{cursor:none}
+header,#brand,nav,#bar,.track,#chapters{display:flex;align-items:center}
+header{justify-content:space-between;padding:max(19px,env(safe-area-inset-top)) max(26px,env(safe-area-inset-right)) 0 max(26px,env(safe-area-inset-left))}
+#brand{gap:10px;letter-spacing:.13em;font:600 22px "Songti SC","Hiragino Mincho ProN",serif;text-shadow:0 1px 6px #180e33}
+#brand svg{width:31px;height:31px;color:#ffe2ba}
+#brand span{border-left:1px solid #fff6;font:400 12px system-ui;letter-spacing:.16em;padding-left:14px}
+nav{gap:9px}
+button{display:grid;place-items:center;padding:0;color:inherit;background:none;border:none;cursor:pointer;font:inherit;outline-offset:3px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}
+nav,#bar{pointer-events:auto}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+nav button,#bar{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #ffffff35;box-shadow:0 3px 18px #110b231c}
+nav button{border-radius:50%;width:37px;height:37px;background:#15143462}
+nav button:hover{background:#282746cc}
+#train{display:flex;justify-content:center;gap:7px;width:auto;padding:0 14px 0 12px;border-radius:24px;font-size:13px;white-space:nowrap;background:#191730ad}
+#train svg{color:var(--accent);width:18px}
+#train:hover,#train:focus-visible{background:#393454;border-color:#ffdcadba}
+@media(max-width:460px){#train{padding:0 9px;gap:4px;font-size:12px}#brand span{display:none}}
+@media(max-width:350px){#train span{display:none}#train{width:33px;padding:0}}
+#bar{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(604px,94vw);gap:15px;padding:10px 16px;border-radius:20px;background:#17162ed1;box-shadow:0 6px 38px #120b2938}
+#play{background:#fff1db;width:36px;height:36px;border-radius:50%;color:#2d2036;flex:none}
+#play:hover{background:white}
+#play svg{fill:currentColor;stroke:none;width:18px}
+#restart{width:24px;height:36px;flex:none}
+.route{flex:1;min-width:0}
+#chapters{justify-content:space-between;height:23px}
+#chapters button{flex-basis:0;height:29px;letter-spacing:.03em;color:#dfddea;font-size:12px;white-space:nowrap}
+#chapters button[aria-current],#chapters button:hover,#restart:hover{color:var(--accent)}
+#chapters button[aria-current]{font-weight:600}
+.track{position:relative;height:16px;--progress:0%}
+.track::before,.track::after{content:"";position:absolute;pointer-events:none}
+.track::before{left:0;right:0;height:3px;background:linear-gradient(to right,var(--accent) var(--progress),#efebff42 var(--progress));border-radius:3px}
+.track::after{width:9px;height:9px;left:var(--progress);transform:translateX(-50%);border-radius:50%;background:#fff3df;box-shadow:0 0 8px #ffbd83a1}
+input{margin:0;position:absolute;width:100%;opacity:0;height:22px;touch-action:none;cursor:ew-resize}
+.track:has(input:focus-visible){outline:1px solid #ffefba99;outline-offset:2px;border-radius:4px}
+#timer{font:500 11px/1.55 ui-monospace,Menlo,monospace;text-align:center;letter-spacing:.055em}
+#timer span{display:block;color:#c1bfd2}
+@media(max-width:560px){header{padding:15px 14px}#brand{font-size:18px;gap:6px}#brand span{font-size:10px;padding-left:8px}#brand svg{width:24px}nav{gap:5px}nav button{width:33px;height:33px}#bar{padding:9px 12px;gap:10px;border-radius:17px}#chapters button{font-size:11px;letter-spacing:0}#timer{display:none}#play{width:31px;height:31px}}
+@media(max-width:400px){#brand span,#restart{display:none}#chapters button{font-size:10px}}
+@media(max-height:480px){header{padding:10px 16px}#bar{bottom:10px;transform:translateX(-50%) scale(.88);transform-origin:center bottom}}
+#still{display:flex;gap:6px;padding:0 12px;font-size:13px;white-space:nowrap;width:auto;border-radius:22px;background:#191730ad}
+#still:hover{border-color:var(--accent)}
+#still svg{color:var(--accent)}
+#still[aria-pressed=true]{background:#ffdeac;color:#231b32}
+#still[aria-pressed=true] svg{color:inherit}
+@media(max-width:640px){#brand span{display:none}}
+@media(max-width:540px){#still{padding:0 9px;font-size:12px;gap:4px}}
+@media(max-width:420px){#train span{display:none}#train{width:33px;padding:0}}
+@media(max-width:375px){header{padding-left:7px;padding-right:7px}#still{padding:0 8px}#still svg,#brand svg{display:none}}
+/* 声音开关独立于播放和定点。窄屏移到第二行，给沿街的导航让出宽度。 */
+#audio{display:flex;align-items:center;gap:5px;background:#17162ed6;border:1px solid #ffffff35;backdrop-filter:blur(16px);border-radius:24px;height:37px;padding-right:13px;pointer-events:auto}
+#mute{display:flex;align-items:center;gap:7px;justify-content:center;padding:0 6px 0 12px;min-width:35px;width:auto;height:100%;border:0;box-shadow:none;backdrop-filter:none;background:none;color:var(--accent);font-size:13px;white-space:nowrap}
+#mute svg{width:18px;height:18px}
+#mute:hover{color:white}
+#audio:not(.listening) #waves,#audio:not(.expanded) #volume,.listening #silent,.expanded #mute span{display:none}
+#volume{position:static;appearance:none;opacity:1;border-radius:8px;width:80px;height:26px;background:linear-gradient(90deg,var(--accent) var(--fill),#fff4 var(--fill)) no-repeat center/100% 3px}
+#volume::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:var(--accent)}
+#volume::-moz-range-thumb{width:11px;height:11px;border:none;border-radius:50%;background:var(--accent)}
+#soundNote{position:absolute;top:106px;right:20px;background:#17162ee6;padding:9px 15px;border-radius:12px}
+#audition{position:absolute;bottom:clamp(112px,19vh,210px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;border:1px solid #ffe3c487;padding:12px 26px 12px 13px;border-radius:44px;background:#1c1937d9;backdrop-filter:blur(22px);color:white;box-shadow:0 10px 46px #180f2480;pointer-events:auto;text-align:left;white-space:nowrap}
+#audition[hidden]{display:none}
+#audition svg{width:44px;height:44px;background:var(--accent);color:#2a2137;border-radius:50%;padding:10px;stroke:none;fill:currentColor}
+#audition span{font-weight:600;font-size:16px;letter-spacing:.08em}
+#audition small{display:block;font-size:11px;font-weight:400;letter-spacing:.09em;margin-top:4px;color:#ffddb4}
+#audition:hover{background:#332945ed;border-color:var(--accent)}
+.quiet #audio{pointer-events:none}
+@media(max-width:760px){#audio{position:absolute;right:16px;top:65px;height:33px}#brand span{display:none}}
+@media(max-height:480px){#audio{top:54px}#audition{bottom:90px;padding-block:7px}}
+#route{display:flex;gap:8px;align-items:center;justify-content:center;border-radius:24px;width:auto;padding:0 13px;background:#191730bd;font-size:13px;white-space:nowrap}
+#route svg{color:var(--accent);width:16px}
+#route:hover{background:#393454;border-color:var(--accent)}
+@media(max-width:955px){#audio{position:absolute;right:16px;top:65px;height:33px}#brand span{display:none}}
+@media(max-width:635px){#route{position:absolute;left:14px;top:65px;height:33px}}
+@media(max-height:480px){#route,#audio{top:54px}}
+@media(max-width:390px){#chapters button{font-size:clamp(9px,2.6vw,10px)}}
+#eco[aria-pressed=true]{color:#1b3032;background:#bfe7d3}
+@media(max-width:1030px){#audio{position:absolute;right:16px;top:65px;height:33px}#brand span{display:none}}
+@media(max-width:690px){#route{position:absolute;left:14px;top:65px;height:33px}#eco{position:absolute;top:65px;left:122px;width:33px;height:33px}}
+@media(max-height:480px){#route,#audio,#eco{top:54px}}
+@media(max-width:570px){#chapters{column-gap:4px}}
+@media(max-width:374px){#chapters{column-gap:2px}#chapters button{font-size:9px}#bar{padding-inline:8px;gap:6px}}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.min.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="cover"><div>暮川町<small>暮色渐起</small></div></div>
+<div id="interface">
+<header>
+<div id="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21Q15 18 29 20M6 25Q14 22 26 24M12 28l8-1M7 17a10 10 0 0 1 12-13A9 9 0 0 0 27 16" /><path fill="currentColor" stroke="none" d="m23 3 1.1 3.9L28 8l-3.9 1.1L23 13l-1.1-3.9L18 8l3.9-1.1Z"/></svg>暮川町<span>自动导览</span></div>
+<nav aria-label="导览工具">
+<button id="route" title="切换路线 (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"/></svg><span>旧街线</span></button>
+<div id="audio">
+<button id="mute" title="开启声音 (M)" aria-pressed="false" aria-label="开启环境音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M15.5 8.5q3 3.5 0 7M18.5 5q6.5 7 0 14"/><path id="silent" d="m16.5 9 5 6m-5 0 5-6"/></svg><span>开启声音</span></button>
+<input id="volume" type="range" min="0" max="100" value="72" aria-label="环境音量">
+</div>
+<button id="still" aria-pressed="false" title="固定镜头，继续观看风景 (V)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4m-10 0H3v-4M6 15l4-5 3 4 2-2 3 3"/><circle cx="15" cy="8" r="1"/></svg><span>定点观景</span></button>
+<button id="train" title="从河岸看列车过桥 (T)" aria-label="看列车"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M12 3v8M9 18l-3 3m9-3 3 3M8 21h8M8.5 14.5H9m6 0h.5"/></svg><span>看列车</span></button>
+<button id="eco" title="低功耗模式 (E)" aria-label="低功耗模式" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18C1 11 7 5 20 3c.4 11-2 17-11 16M3 21l12-12"/></svg></button>
+<button id="photo" title="保存照片 (P)" aria-label="保存照片"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button id="clean" title="隐藏界面 (H)，轻点画面恢复" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
+<button id="full" title="全屏 (F)" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</nav>
+</header>
+<div id="soundNote" hidden role="status">未能开启声音，可继续静音观看或点按重试</div>
+<button id="audition" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5a1 1 0 0 1 1.55-.84l11 7.5a1 1 0 0 1 0 1.68l-11 7.5A1 1 0 0 1 7 19.5z"/></svg><span>听列车过桥<small>暮川之声 · 建议佩戴耳机</small></span></button>
+<section id="bar" aria-label="导览播放控制">
+<button id="play" title="暂停导览（空格）" aria-label="暂停导览"><svg viewBox="0 0 24 24"><path id="icon" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+<div class="route">
+<div id="chapters" role="group" aria-label="选择景点"></div>
+<div class="track"><input type="range" id="seek" value="0" min="0" step="0.1" aria-label="导览进度"></div>
+</div>
+<div id="timer"><time>00:00</time><span></span></div>
+<button id="restart" title="重新播放 (R)" aria-label="重新播放"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.6 7.6M4 4v6h6"/></svg></button>
+</section>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body></html>

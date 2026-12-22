@@ -1,0 +1,35 @@
+暮川町  ·  榉树下                                  第 21 版
+在河边的榉树下，等一班穿过晚霞的电车。
+
+先把外层「暮川町-榉树下-Windows分享包.zip」全部解压。任选一种方式使用。
+镜头一直停在树下。第一次播放约 21 秒，列车经过桥心。
+此后每播放 3 分 36 秒有一班车。回到桌面继续播放时，等待时间会相应顺延。
+默认静音、低功耗。画面无人，声音只有河岸与列车。两种方式均需 WebGL 2。
+
+一　已有 Lively Wallpaper，或想通过壁纸软件使用
+　从 Microsoft Store 或官方发布页获取最新版 Lively Wallpaper。
+　https://github.com/lively-community/lively/releases/latest
+　打开 Lively，把里面的 Kurekawa-Lively.zip 原样拖入壁纸库，选中「暮川町」。
+　请保留这个内层 ZIP。右键作品，点「自定义」可开关低功耗、暂停、调整环境音量。
+　若画面静止，检查暂停状态，网页播放器建议使用 Edge WebView2。
+　想停用，打开任务栏右下角的 Lively 托盘菜单，选择退出。
+
+二　想用独立窗口或桌面程序，适用于 Windows 10 / 11 的 Intel、AMD 64 位电脑
+　打开 Kurekawa-Windows-x64 文件夹，保留其中全部文件，双击 Kurekawa.exe。
+　点「设为动态壁纸」或按 F8。右下角落日图标可选屏幕、看列车、听环境音。
+　双击落日图标回到窗口。右键选「退出暮川町」恢复原桌面。
+　窗口快捷键　T 看列车　M 环境音　E 低功耗　F 全屏　空格 暂停或继续
+　依赖 .NET Framework 4.8 及 Microsoft Edge WebView2 常青版运行时。
+　https://developer.microsoft.com/microsoft-edge/webview2/
+　详见同目录 README.txt。程序未签名，两个桌面方案均待 Windows 实机验证。
+　若系统拦截，请保留安全防护，改用第一种方式。
+
+只想先看一眼
+　用 Edge 或 Chrome 打开 Kurekawa-Windows-x64 文件夹内的 Kurekawa.html。
+　网页可以离线全屏播放。要铺到桌面，请按上面任意一种方式操作。
+　如另有「暮川町-榉树下-循环壁纸.mp4」，可单独导入支持视频的壁纸软件。
+　整圈视频含环境音，可在播放器中静音。视频另行分享，未装入此小包。
+
+画面灵感参考抖音作者 plan 的作品
+https://www.douyin.com/video/7720097718802140459
+场景、动画与声音由程序生成。

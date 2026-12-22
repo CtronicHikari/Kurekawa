@@ -1,0 +1,13 @@
+{
+  "AppVersion": "2.2.1.0",
+  "Title": "暮川町",
+  "Version": 21,
+  "Author": "暮川町",
+  "Desc": "河岸定点，晚霞与水面随时间变化。每 3 分 36 秒有一班列车经过。默认静音，右键自定义。",
+  "Tags": ["暮川町", "晚霞", "电车", "河岸"],
+  "Type": 1,
+  "FileName": "index.html",
+  "Thumbnail": "thumbnail.jpg",
+  "Arguments": "--pause-event true",
+  "IsAbsolutePath": false
+}

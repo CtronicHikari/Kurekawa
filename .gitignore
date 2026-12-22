@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+frames/
+artifacts/
+*.app/
+*.log
+*.zip
+*.nupkg
+__pycache__/
+.DS_Store
+.env
+.env.*

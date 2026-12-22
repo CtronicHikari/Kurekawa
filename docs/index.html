@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>暮川町 · 把晚霞听完</title>
+<meta name="description" content="在榉树下等一班穿过晚霞的电车。在线欣赏暮川町的河岸、灯火和列车，下载 Windows、Mac 动态桌面。">
+<meta name="theme-color" content="#faf7f1">
+<meta property="og:title" content="暮川町 · 把晚霞听完">
+<meta property="og:type" content="website">
+<meta property="og:description" content="一棵树，一条河，每隔三分三十六秒，一班车。">
+<meta property="og:image" content="https://ctronichikari.github.io/Kurekawa/cover.jpg">
+<meta property="og:url" content="https://ctronichikari.github.io/Kurekawa/">
+<link rel="icon" href="sunset.svg">
+<link rel="stylesheet" href="style.css">
+<script src="preview.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4a1.4 1.4 0 0 1 2-1.24l14 8a1.4 1.4 0 0 1 0 2.48l-14 8A1.4 1.4 0 0 1 5 20Z"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m10 7 2.8-2.8a5 5 0 0 1 7 7L17 14m-3 3-2.8 2.8a5 5 0 0 1-7-7L7 10m1 6 8-8"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+</svg>
+<header>
+  <a class="brand" href="./"><img src="sunset.svg" width="39" height="39" alt="">暮川町 <span>KUREKAWA</span></a>
+  <nav><button id="share" aria-live="polite"><svg><use href="#link"/></svg><span>复制链接</span></button>
+  <a href="https://github.com/CtronicHikari/Kurekawa">GitHub <svg><use href="#ext"/></svg></a></nav>
+</header>
+<main>
+  <section class="scene" id="scene" aria-label="榉树下实时预览">
+    <img id="cover" src="cover.jpg" fetchpriority="high" alt="榉树下的河岸。晚霞映亮电车的窗子，桥下漾起金色的倒影。" width="1920" height="1080">
+    <div id="welcome">
+      <h1>把晚霞听完</h1>
+      <p>在榉树下，等一班穿过晚霞的电车。</p>
+      <div class="actions">
+        <a class="primary" id="enter" href="wallpaper.html"><svg><use href="#play"/></svg>在线预览</a>
+        <a class="secondary" href="#downloads"><svg><use href="#down"/></svg>下载壁纸</a>
+      </div>
+    </div>
+    <div hidden id="message" role="status"></div>
+    <div hidden id="tools">
+      <button id="pause">暂停</button><button id="train">看列车</button>
+      <button id="sound" aria-pressed="false">开启声音</button>
+      <button id="expand" aria-label="全屏" title="全屏"><svg><use href="#full"/></svg></button>
+    </div>
+    <button hidden id="back" aria-label="返回封面" title="返回封面"><svg><use href="#close"/></svg></button>
+  </section>
+  <aside>
+    <span>约 21 秒后过桥，每 3 分 36 秒一班。</span>
+    <a href="tour.html">沿河慢游 <svg><use href="#arrow"/></svg></a>
+  </aside>
+  <section id="downloads">
+    <div class="heading"><h2>把暮川町带回桌面</h2><a href="https://github.com/CtronicHikari/Kurekawa/releases/tag/v21.0.0">全部文件 <svg><use href="#ext"/></svg></a></div>
+    <div class="choices">
+      <article>
+        <a href="https://github.com/CtronicHikari/Kurekawa/releases/download/v21.0.0/Kurekawa-Windows.zip" class="download">
+          <span><strong>Windows</strong><small>Windows 10 / 11 · x64 · 1.5 MB</small></span>
+          <svg><use href="#down"/></svg>
+        </a>
+        <p>先解压外层。打开独立程序，按 F8 设为桌面。已有 Lively 可直接把内层 ZIP 拖入壁纸库。</p>
+        <small>独立版未签名，两种方式均待 Windows 实机验证。</small>
+      </article>
+      <article>
+        <a href="https://github.com/CtronicHikari/Kurekawa/releases/download/v21.0.0/Kurekawa-macOS.zip" class="download">
+          <span><strong>Mac</strong><small>Apple 芯片 · macOS 14+ · 1.8 MB</small></span>
+          <svg><use href="#down"/></svg>
+        </a>
+        <p>解压后打开「榉树下」，按 ⌘D 进入桌面。点菜单栏树形图标，可以听环境声或返回窗口。</p>
+        <small>本地签名，未经公证。若系统拦截，可用随包网页。</small>
+      </article>
+      <article>
+        <a href="https://github.com/CtronicHikari/Kurekawa/releases/download/v21.0.0/Kurekawa-Wallpaper.mp4" class="download">
+          <span><strong>循环视频</strong><small>1080p · 03:36 · MP4 · 440 MB</small></span>
+          <svg><use href="#down"/></svg>
+        </a>
+        <p>完整一圈，含河岸和列车声。可导入支持 MP4 的壁纸软件，建议用 Wi-Fi 下载。</p>
+        <a class="under" href="https://github.com/CtronicHikari/Kurekawa/releases/download/v21.0.0/Kurekawa-Short.mp4">下载竖屏短片 · 48 秒 · 135 MB</a>
+      </article>
+    </div>
+    <details><summary>在抖音里打不开预览或下载？</summary><p>用右上角菜单选择在浏览器打开，或复制本页链接到电脑。实景需要 WebGL 2，若设备不支持，可以下载视频。Windows 独立版还需要 .NET Framework 4.8 与 <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2</a>。若系统阻止运行，请保留安全防护，可以使用<a href="https://github.com/CtronicHikari/Kurekawa/releases/download/v21.0.0/Kurekawa-Lively.zip">单独的 Lively 包</a>。</p></details>
+  </section>
+</main>
+<footer><span>暮川町 · 榉树下　由 Three.js 与 Web Audio 生成</span><span>画面灵感来自 <a href="https://www.douyin.com/video/7720097718802140459">抖音作者 plan</a>　 · 　<a href="https://github.com/CtronicHikari/Kurekawa/blob/main/LICENSE">MIT 许可</a></span></footer>
+</body></html>
